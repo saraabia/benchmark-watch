@@ -1,0 +1,4 @@
+data/
+fixture/
+out/*.duckdb
+__pycache__/

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<title>Benchmark Watch: Oscar against the ACA subsidy benchmark, 2026 to 2027</title>
+<meta name="description" content="Where Oscar Health's silver plans sit against the second-lowest-cost silver benchmark in every HealthCare.gov rating area it sells in, plan years 2026 and 2027, from CMS public use files.">
+<style>
+.bw {
+  color-scheme: light;
+  --page: #ffffff; --surface: #ffffff; --ink: #0b0b0b; --ink-2: #5c5c5c;
+  --grid: #ececec; --axis: #c2c2c2; --ring: rgba(11,11,11,0.12);
+  --y26: #8a8a8a; --y27: #0b0b0b; --bar: #0b0b0b;
+  --lowest: #0b0b0b; --atbelow: #b8f5d0; --above: #e7e7e7;
+  --mint: #b8f5d0; --on-mint: #0b0b0b; --link: #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .bw {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #141414; --ink: #f2f2f2; --ink-2: #a3a3a3;
+    --grid: #2a2a2a; --axis: #474747; --ring: rgba(255,255,255,0.12);
+    --y26: #7a7a7a; --y27: #b8f5d0; --bar: #b8f5d0;
+    --lowest: #b8f5d0; --atbelow: #3d7a5f; --above: #333333;
+    --mint: #b8f5d0; --on-mint: #0b0b0b; --link: #b8f5d0;
+  }
+}
+:root[data-theme="dark"] .bw {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #141414; --ink: #f2f2f2; --ink-2: #a3a3a3;
+  --grid: #2a2a2a; --axis: #474747; --ring: rgba(255,255,255,0.12);
+  --y26: #7a7a7a; --y27: #b8f5d0; --bar: #b8f5d0;
+  --lowest: #b8f5d0; --atbelow: #3d7a5f; --above: #333333;
+  --mint: #b8f5d0; --on-mint: #0b0b0b; --link: #b8f5d0;
+}
+:root[data-theme="light"] body { background: #ffffff; }
+:root[data-theme="dark"] body { background: #0b0b0b; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+html, body { margin: 0; padding: 0; }
+body { background: #ffffff; }
+@media (prefers-color-scheme: dark) { body { background: #0b0b0b; } }
+.bw {
+  background: var(--page); color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 32px 20px 64px; min-height: 100vh; box-sizing: border-box; position: relative;
+}
+.bw * { box-sizing: border-box; }
+.bw-wrap { max-width: 1040px; margin: 0 auto; }
+.bw a { color: var(--link); }
+.bw h1 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.02em; max-width: 920px; }
+.bw .kicker { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 15px; margin: 0 0 14px; }
+.bw h2 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+.bw h2 { font-size: 18px; margin: 0 0 4px; font-weight: 620; }
+.bw h3 { font-size: 15px; margin: 18px 0 6px; font-weight: 620; }
+.bw .dek { color: var(--ink-2); margin: 0 0 6px; max-width: 760px; font-size: 16px; }
+.bw .byline { color: var(--ink-2); font-size: 13px; margin: 0 0 28px; }
+.bw .card {
+  background: var(--surface); border-radius: 12px; padding: 20px 20px 16px;
+  box-shadow: 0 0 0 1px var(--ring); margin-bottom: 16px; position: relative;
+}
+.bw .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; }
+.bw .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.bw .grid2 > .card { margin-bottom: 0; }
+.bw .hero { display: grid; grid-template-columns: minmax(240px, 1.1fr) 2fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 720px) { .bw .hero { grid-template-columns: 1fr; } }
+.bw .hero .card { margin-bottom: 0; }
+.bw .hero-num { font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(44px, 5.6vw, 64px); font-weight: 700; line-height: 1; margin: 12px 0 14px; letter-spacing: -0.03em; white-space: nowrap; }
+.bw #hero { background: var(--mint); color: var(--on-mint); box-shadow: none; }
+.bw #hero .hero-lbl { color: var(--on-mint); }
+.bw .hero-lbl { font-size: 14px; color: var(--ink-2); }
+.bw .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; height: 100%; }
+.bw .tile { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); padding: 14px 16px; }
+.bw .tile .lbl { font-size: 13px; color: var(--ink-2); }
+.bw .tile .val { font-family: "Space Grotesk", Inter, sans-serif; font-size: 30px; font-weight: 700; margin: 2px 0; letter-spacing: -0.01em; }
+.bw .tile .delta { font-size: 13px; color: var(--ink-2); }
+.bw .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+.bw .key { display: inline-flex; align-items: center; gap: 6px; }
+.bw .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.bw .sw.sq { border-radius: 3px; }
+.bw svg { display: block; overflow: visible; }
+.bw svg text { fill: var(--ink-2); font-size: 12px; }
+.bw svg .lbl-strong { fill: var(--ink); }
+.bw .tip {
+  position: absolute; pointer-events: none; z-index: 5; display: none;
+  background: var(--surface); color: var(--ink); border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ring), 0 6px 20px rgba(0,0,0,0.12);
+  padding: 8px 10px; font-size: 13px; line-height: 1.45; max-width: 260px;
+}
+.bw .tip b { font-weight: 620; }
+.bw .tip .muted { color: var(--ink-2); }
+.bw .prose { max-width: 760px; }
+.bw .prose p { margin: 0 0 12px; }
+.bw .prose ul { margin: 0 0 12px; padding-left: 20px; }
+.bw .prose li { margin-bottom: 6px; }
+.bw .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+.bw select {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 5px 8px;
+}
+.bw .tablewrap { overflow-x: auto; max-height: 560px; overflow-y: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--ring); }
+.bw table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bw th, .bw td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+.bw th:first-child, .bw td:first-child, .bw th:nth-child(2), .bw td:nth-child(2), .bw td.txt, .bw th.txt { text-align: left; }
+.bw thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 560; cursor: pointer; user-select: none; }
+.bw thead th[aria-sort="ascending"]::after { content: " \2191"; }
+.bw thead th[aria-sort="descending"]::after { content: " \2193"; }
+.bw .count { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.bw .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 18px; font-size: 13px; margin: 6px 0 12px; padding: 0; list-style: none; }
+.bw .checks li::before { content: "\2713"; font-weight: 700; margin-right: 6px; color: var(--ink); }
+.bw .foot { color: var(--ink-2); font-size: 13px; margin-top: 28px; }
+.bw .tbtn { font: inherit; font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--axis); border-radius: 6px; padding: 2px 8px; cursor: pointer; position: absolute; top: 18px; right: 18px; }
+</style>
+</head>
+<body>
+<div class="bw" id="bw">
+<div class="bw-wrap">
+
+<p class="kicker">Benchmark Watch</p>
+<h1>Oscar grew into 22 new rating areas for 2027 while its silver prices moved away from the subsidy benchmark</h1>
+<p class="dek">Where Oscar's silver plans sit against the ACA subsidy benchmark in every HealthCare.gov rating area it sells in, plan years 2026 and 2027.</p>
+<p class="byline">Sara Abia &middot; Built from the CMS Exchange Public Use Files (Rate PUF and Plan Attributes PUF), age 40, non-tobacco &middot; <a href="#method">Method and limits</a> &middot; <a id="repo-link" href="https://github.com/saraabia/benchmark-watch">Code and SQL</a></p>
+
+<div class="hero">
+  <div class="card" id="hero">
+    <div class="hero-lbl">Oscar rating areas priced at or below the benchmark, 2027</div>
+    <div class="hero-num" id="hero-num"></div>
+    <div class="hero-lbl" id="hero-sub"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</div>
+
+<div class="card" id="why">
+  <div class="prose">
+    <h2>Why the benchmark is the number that matters</h2>
+    <p>The ACA sets each household's tax credit from the second-lowest-cost silver plan in its area, the benchmark. A subsidised buyer pays a fixed share of income for that plan, and every dollar a plan sits above it comes straight out of their pocket. So a carrier priced at or below the benchmark is the cheap option for most of the market, and one priced above it is not, whatever its sticker price.</p>
+    <p id="why-finding"></p>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card" id="standing-card" data-embeddable>
+    <h2>Where Oscar's cheapest silver sits</h2>
+    <p class="sub">Share of Oscar's rating areas, by position against that area's benchmark</p>
+    <div class="legend" id="standing-legend"></div>
+    <div id="standing"></div>
+  </div>
+  <div class="card" id="moved-card" data-embeddable>
+    <h2>Who moved</h2>
+    <p class="sub" id="moved-sub"></p>
+    <div id="moved"></div>
+  </div>
+</div>
+<div style="height:16px"></div>
+
+<div class="card" id="state-card" data-embeddable>
+  <button class="tbtn" data-table="state">Table</button>
+  <h2>By state: how far Oscar sits from the benchmark</h2>
+  <p class="sub">Median distance of Oscar's cheapest silver from the benchmark, across its rating areas in each state. Left of the line is cheaper than the benchmark. The number beside each state is Oscar's rating areas there in 2027.</p>
+  <div class="legend"><span class="key"><span class="sw" style="background:var(--y26)"></span>2026</span><span class="key"><span class="sw" style="background:var(--y27)"></span>2027</span></div>
+  <div id="states"></div>
+  <div id="state-table" hidden></div>
+</div>
+
+<div class="grid2">
+  <div class="card" id="h2h-card" data-embeddable>
+    <h2>Head to head with each rival</h2>
+    <p class="sub">Of the rating areas where Oscar and the rival both sell silver, the share where Oscar's cheapest silver is cheaper</p>
+    <div class="legend"><span class="key"><span class="sw" style="background:var(--y26)"></span>2026</span><span class="key"><span class="sw" style="background:var(--y27)"></span>2027</span></div>
+    <div id="h2h"></div>
+  </div>
+  <div class="card" id="holders-card" data-embeddable>
+    <h2>Who holds the benchmark when Oscar doesn't</h2>
+    <p class="sub" id="holders-sub"></p>
+    <div id="holders"></div>
+  </div>
+</div>
+<div style="height:16px"></div>
+
+<div class="card" id="areas-card">
+  <h2>Every rating area</h2>
+  <p class="sub">Oscar's cheapest silver premium for a 40-year-old against the benchmark, both years. Click a column to sort.</p>
+  <div class="filters">
+    <label>State <select id="f-state"><option value="">All</option></select></label>
+    <label>Change <select id="f-move"><option value="">All</option></select></label>
+  </div>
+  <div class="tablewrap"><table id="areas"><thead></thead><tbody></tbody></table></div>
+  <div class="count" id="areas-count"></div>
+</div>
+
+<div class="card" id="questions">
+  <div class="prose">
+    <h2>What this raises</h2>
+    <ul id="q-list"></ul>
+  </div>
+</div>
+
+<div class="card" id="method">
+  <div class="prose">
+    <h2>Method and limits</h2>
+    <h3>Data</h3>
+    <p>CMS publishes every plan and rate filed through HealthCare.gov as the Exchange Public Use Files. This uses the Rate PUF and the Plan Attributes PUF for plan years 2026 and 2027, individual market only, stand-alone dental excluded. The comparison point is a 40-year-old non-smoker, the conventional reference age: every carrier prices off the same federal age curve, so the age-40 rate orders carriers the same way the full curve does.</p>
+    <h3>How a position is scored</h3>
+    <p>For each rating area and year, the benchmark is the second-lowest silver premium among all silver plans priced there. Each carrier's position is its cheapest silver plan against that benchmark. Carriers are rolled up to the brand a shopper sees, since one company often files under several legal entities: in Oscar's states, Ambetter appears under a different name in almost every one, and UnitedHealthcare under 17 issuer IDs.</p>
+    <h3>Checks run before any number is shown</h3>
+    <ul class="checks" id="checks"></ul>
+    <p>The headline figures were also rebuilt from the raw files in a separate script that shares no code with the SQL, and they match. As an outside sanity check, the average benchmark across all HealthCare.gov rating areas rose <span id="mkt-chg"></span> for 2027, against 12.6% in KFF's enrollment-weighted national figure.</p>
+    <h3>Limits on comparability</h3>
+    <ul>
+      <li><b>HealthCare.gov states only.</b> States that run their own exchange are not in these files, including large markets such as California, New York, Pennsylvania, Illinois and Georgia, so any Oscar business in them is out of scope here.</li>
+      <li><b>Rating area, not county.</b> The real benchmark is set by which plans serve a given county or ZIP. Where a carrier serves only part of a rating area, the local benchmark can differ from the area-wide one used here.</li>
+      <li><b>Not weighted by enrollment.</b> Every rating area counts the same. A small rural area weighs as much as Miami, which is also why simple averages run high in states like Arizona.</li>
+      <li><b>Premium is not price to the buyer.</b> After subsidy, what a household pays depends on income and on the benchmark, and premium says nothing about network breadth or benefits.</li>
+      <li><b>Filed rates are an offer, not a result.</b> These are approved filings as published, not enrollment or market share.</li>
+    </ul>
+    <h3>Sources</h3>
+    <p>CMS Health Insurance Exchange Public Use Files, plan years 2026 and 2027: <a href="https://www.cms.gov/marketplace/resources/data/public-use-files">cms.gov/marketplace/resources/data/public-use-files</a>. File checksums, the SQL and the validation code are in the <a id="repo-link-2" href="https://github.com/saraabia/benchmark-watch">repository</a>. KFF, Marketplace Average Benchmark Premiums.</p>
+  </div>
+</div>
+
+<p class="foot">Built by Sara Abia from public CMS data. Not affiliated with Oscar Health or CMS.</p>
+<div class="tip" id="tip"></div>
+</div>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+
+(function () {
+  const root = document.getElementById("bw");
+  const tip = document.getElementById("tip");
+  const NS = "http://www.w3.org/2000/svg";
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(d) + "%";
+  const usd = v => v == null ? "n/a" : "$" + Math.round(v).toLocaleString("en-US");
+  const el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const txt = (parent, x, y, s, attrs = {}) => { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; };
+
+  function showTip(evt, html) {
+    tip.innerHTML = html;
+    tip.style.display = "block";
+    const r = root.getBoundingClientRect();
+    let x = evt.clientX - r.left + 14, y = evt.clientY - r.top + 14;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > root.clientWidth - 8) x = evt.clientX - r.left - w - 14;
+    if (y + h > root.scrollHeight - 8) y = evt.clientY - r.top - h - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const S = Object.fromEntries(D.summary.map(r => [r.plan_year, r]));
+  const s26 = S[2026], s27 = S[2027];
+  const ab = r => r.lowest + r.atbelow_only;
+  const amb = D.h2h.find(r => r.rival.startsWith("Ambetter"));
+  const pc = D.price_change[0];
+  const ent = D.entered[0];
+  const mv = Object.fromEntries(D.movement.map(r => [r.movement, r.n]));
+
+  // Hero + tiles
+  document.getElementById("hero-num").textContent = `${ab(s27)} of ${s27.areas}`;
+  document.getElementById("hero-sub").textContent =
+    `${Math.round(100 * ab(s27) / s27.areas)}% of areas, down from ${ab(s26)} of ${s26.areas} (${Math.round(100 * ab(s26) / s26.areas)}%) in 2026`;
+  const tiles = [
+    ["Rating areas", s27.areas, `${s26.areas} in 2026: ${mv.entered || 0} entered, ${mv.exited || 0} exited`],
+    ["Lowest-cost silver", s27.lowest, `${s26.lowest} in 2026`],
+    ["Median distance from benchmark", pct(s27.median_pct), `${pct(s26.median_pct)} in 2026`],
+    ["Cheaper than Ambetter", `${Math.round(amb.pct_2027)}%`, `of shared areas, ${Math.round(amb.pct_2026)}% in 2026`],
+  ];
+  const tw = document.getElementById("tiles");
+  for (const [l, v, d] of tiles) {
+    const t = document.createElement("div"); t.className = "tile";
+    const a = document.createElement("div"); a.className = "lbl"; a.textContent = l;
+    const b = document.createElement("div"); b.className = "val"; b.textContent = v;
+    const c = document.createElement("div"); c.className = "delta"; c.textContent = d;
+    t.append(a, b, c); tw.appendChild(t);
+  }
+
+  document.getElementById("why-finding").textContent =
+    `For 2027, Oscar grew from ${s26.areas} to ${s27.areas} rating areas across ${s27.states} HealthCare.gov states and left none. Over the same year, the number of those areas where its cheapest silver plan was at or below the benchmark fell from ${ab(s26)} to ${ab(s27)}, and the areas where it held the outright lowest silver price fell from ${s26.lowest} to ${s27.lowest}.`;
+
+  // Chart: standing segmented bars
+  function drawStanding() {
+    const host = document.getElementById("standing"); host.innerHTML = "";
+    const W = host.clientWidth, rowH = 28, gap = 22, labW = 44;
+    const cats = [["lowest", "Lowest-cost silver", "--lowest", "#ffffff"], ["atbelow_only", "At or below benchmark", "--atbelow", "#0b0b0b"], ["above", "Above benchmark", "--above", "#0b0b0b"]];
+    const lg = document.getElementById("standing-legend"); lg.innerHTML = "";
+    for (const [, name, v] of cats) { const k = document.createElement("span"); k.className = "key"; k.innerHTML = `<span class="sw sq" style="background:var(${v})"></span>`; k.appendChild(document.createTextNode(name)); lg.appendChild(k); }
+    const H = 2 * rowH + gap + 4;
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": "Share of Oscar rating areas by benchmark position, 2026 and 2027" }, host);
+    [s26, s27].forEach((r, i) => {
+      const y = i * (rowH + gap);
+      txt(svg, 0, y + rowH / 2 + 4, String(r.plan_year), { class: "lbl-strong" });
+      let x = labW; const bw = W - labW;
+      cats.forEach(([key, name, v, ink]) => {
+        const n = r[key]; if (!n) return;
+        const w = bw * n / r.areas;
+        const seg = el("rect", { x: x + 1, y, width: Math.max(0, w - 2), height: rowH, rx: 4, fill: css(v) }, svg);
+        const share = Math.round(100 * n / r.areas) + "%";
+        if (w > 44) {
+          const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+          const fillInk = dark ? (key === "lowest" ? "#0b0b0b" : "#f2f2f2") : (key === "lowest" ? "#ffffff" : "#0b0b0b");
+          const t = txt(svg, x + 8, y + rowH / 2 + 4, share, {}); t.style.fill = fillInk; t.style.fontWeight = 600; t.style.pointerEvents = "none";
+        }
+        seg.addEventListener("mousemove", e => showTip(e, `<b>${r.plan_year}: ${esc(name)}</b><br>${n} of ${r.areas} rating areas (${share})`));
+        seg.addEventListener("mouseleave", hideTip);
+        x += w;
+      });
+    });
+  }
+
+  // Generic horizontal bars (single series)
+  function drawBars(hostId, rows, fmt, opts = {}) {
+    const host = document.getElementById(hostId); host.innerHTML = "";
+    const W = host.clientWidth, rowH = 34, barH = 18, labW = opts.labW || 150, padR = 56;
+    const H = rows.length * rowH;
+    const max = Math.max(...rows.map(r => r.v)) || 1;
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": opts.aria || "" }, host);
+    const x0 = labW, bw = W - labW - padR;
+    el("line", { x1: x0, x2: x0, y1: 0, y2: H, stroke: css("--axis"), "stroke-width": 1 }, svg);
+    rows.forEach((r, i) => {
+      const y = i * rowH + (rowH - barH) / 2;
+      txt(svg, 0, y + barH / 2 + 4, r.label, { class: r.strong ? "lbl-strong" : "" });
+      const w = Math.max(2, bw * r.v / max);
+      const p = `M${x0},${y} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`;
+      const bar = el("path", { d: p, fill: css("--bar") }, svg);
+      txt(svg, x0 + w + 6, y + barH / 2 + 4, fmt(r.v), { class: "lbl-strong" });
+      const hit = el("rect", { x: 0, y: i * rowH, width: W, height: rowH, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => showTip(e, r.tip));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  // Generic dumbbell: rows {label, a (2026), b (2027), tip}
+  function drawDumbbell(hostId, rows, opts) {
+    const host = document.getElementById(hostId); host.innerHTML = "";
+    const W = host.clientWidth, rowH = opts.rowH || 30, labW = opts.labW || 120, padR = 16, top = 22;
+    const H = top + rows.length * rowH + 6;
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": opts.aria || "" }, host);
+    const [lo, hi] = opts.domain;
+    const x0 = labW, x1 = W - padR;
+    const X = v => x0 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (x1 - x0);
+    for (const t of opts.ticks) {
+      el("line", { x1: X(t), x2: X(t), y1: top - 4, y2: H - 4, stroke: css("--grid"), "stroke-width": 1 }, svg);
+      txt(svg, X(t), 12, opts.tickFmt(t), { "text-anchor": "middle" });
+    }
+    if (opts.ref != null) {
+      el("line", { x1: X(opts.ref), x2: X(opts.ref), y1: top - 4, y2: H - 4, stroke: css("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
+    }
+    rows.forEach((r, i) => {
+      const cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy + 4, r.label, { class: "lbl-strong" });
+      if (r.a != null && r.b != null) el("line", { x1: X(r.a), x2: X(r.b), y1: cy, y2: cy, stroke: css("--axis"), "stroke-width": 2, "stroke-linecap": "round" }, svg);
+      for (const [v, c] of [[r.a, "--y26"], [r.b, "--y27"]]) {
+        if (v == null) continue;
+        el("circle", { cx: X(v), cy, r: 5.5, fill: css(c), stroke: css("--surface"), "stroke-width": 2 }, svg);
+      }
+      const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => showTip(e, r.tip));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+    if (opts.refLabel) txt(svg, X(opts.ref) + 4, H - 2, opts.refLabel, {});
+  }
+
+  function drawAll() {
+    drawStanding();
+
+    document.getElementById("moved-sub").textContent =
+      `Median change in the cheapest silver premium, 2026 to 2027, across the ${pc.areas} rating areas where Oscar and Ambetter both sold silver in both years`;
+    drawBars("moved", [
+      { label: "Oscar", v: pc.oscar, strong: true, tip: `<b>Oscar</b><br>Cheapest silver up a median ${Math.abs(pc.oscar).toFixed(1)}%` },
+      { label: "Benchmark", v: pc.benchmark, tip: `<b>The benchmark</b><br>Second-lowest silver up a median ${Math.abs(pc.benchmark).toFixed(1)}%` },
+      { label: "Ambetter (Centene)", v: pc.ambetter, tip: `<b>Ambetter</b><br>Cheapest silver up a median ${Math.abs(pc.ambetter).toFixed(1)}%` },
+    ], v => pct(v), { labW: 140, aria: "Median premium change by carrier" });
+
+    const st = D.by_state;
+    drawDumbbell("states", st.map(r => ({
+      label: `${r.state}  ${r.areas_2027 ?? 0}`,
+      a: r.med_2026, b: r.med_2027,
+      tip: `<b>${esc(r.state)}</b><br>` +
+        (r.areas_2026 != null ? `2026: ${r.atbelow_2026} of ${r.areas_2026} areas at or below, median ${pct(r.med_2026)}<br>` : `2026: not offered<br>`) +
+        (r.areas_2027 != null ? `2027: ${r.atbelow_2027} of ${r.areas_2027} areas at or below, median ${pct(r.med_2027)}` : `2027: not offered`)
+    })), { domain: [-20, 35], ticks: [-20, -10, 0, 10, 20, 30], tickFmt: t => (t > 0 ? "+" : "") + t + "%", ref: 0, refLabel: "Benchmark", labW: 70, rowH: 28, aria: "Median distance from benchmark by state" });
+
+    drawDumbbell("h2h", D.h2h.map(r => ({
+      label: r.rival.replace(" (Anthem, Wellpoint)", "").replace(" (Centene)", ""),
+      a: r.pct_2026, b: r.pct_2027,
+      tip: `<b>Oscar vs ${esc(r.rival)}</b><br>2026: cheaper in ${r.oscar_cheaper_2026} of ${r.shared_2026} shared areas (${Math.round(r.pct_2026)}%), median gap ${pct(r.gap_2026)}<br>2027: cheaper in ${r.oscar_cheaper_2027} of ${r.shared_2027} (${Math.round(r.pct_2027)}%), median gap ${pct(r.gap_2027)}`
+    })), { domain: [0, 100], ticks: [0, 25, 50, 75, 100], tickFmt: t => t + "%", ref: 50, refLabel: "Half", labW: 130, rowH: 34, aria: "Share of shared areas where Oscar is cheaper, by rival" });
+
+    const above27 = s27.above;
+    document.getElementById("holders-sub").textContent =
+      `In the ${above27} rating areas where Oscar priced above the benchmark for 2027, the brands priced at or below it`;
+    drawBars("holders", D.holders_2027.map(r => ({
+      label: r.brand.replace(", Inc.", "").replace(" (Centene)", ""),
+      v: r.n, strong: r.brand.startsWith("Ambetter"),
+      tip: `<b>${esc(r.brand)}</b><br>At or below the benchmark in ${r.n} of the ${above27} areas where Oscar is above it`
+    })), v => String(v), { labW: 190, aria: "Brands holding the benchmark where Oscar is above it" });
+  }
+
+  // State table (table view of the state chart)
+  (function stateTable() {
+    const host = document.getElementById("state-table");
+    const t = document.createElement("table");
+    t.innerHTML = "<thead><tr><th class='txt'>State</th><th>Areas 2026</th><th>At or below 2026</th><th>Median 2026</th><th>Areas 2027</th><th>At or below 2027</th><th>Median 2027</th></tr></thead>";
+    const tb = document.createElement("tbody");
+    for (const r of D.by_state) {
+      const tr = document.createElement("tr");
+      for (const v of [r.state, r.areas_2026 ?? "n/a", r.atbelow_2026 ?? "n/a", r.med_2026 != null ? pct(r.med_2026) : "n/a", r.areas_2027 ?? "n/a", r.atbelow_2027 ?? "n/a", r.med_2027 != null ? pct(r.med_2027) : "n/a"]) {
+        const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+    t.appendChild(tb);
+    const w = document.createElement("div"); w.className = "tablewrap"; w.appendChild(t); host.appendChild(w);
+    root.querySelector('[data-table="state"]').addEventListener("click", e => {
+      const shown = !host.hidden; host.hidden = shown;
+      document.getElementById("states").hidden = !shown;
+      e.target.textContent = shown ? "Table" : "Chart";
+    });
+  })();
+
+  // Areas table
+  (function areasTable() {
+    const cols = [
+      ["state", "State", "txt"], ["rating_area", "Rating area", "txt"],
+      ["silver_2026", "Oscar 2026", "usd"], ["benchmark_2026", "Benchmark 2026", "usd"], ["pct_vs_benchmark_2026", "vs benchmark 2026", "pct"],
+      ["silver_2027", "Oscar 2027", "usd"], ["benchmark_2027", "Benchmark 2027", "usd"], ["pct_vs_benchmark_2027", "vs benchmark 2027", "pct"],
+      ["rank_2026", "Rank 2026", "rank26"], ["rank_2027", "Rank 2027", "rank27"], ["movement", "Change", "txt"],
+    ];
+    const thead = document.querySelector("#areas thead"), tbody = document.querySelector("#areas tbody");
+    const tr = document.createElement("tr");
+    cols.forEach(([k, l, f]) => { const th = document.createElement("th"); th.textContent = l; th.dataset.k = k; if (f === "txt") th.className = "txt"; tr.appendChild(th); });
+    thead.appendChild(tr);
+    const fs = document.getElementById("f-state"), fm = document.getElementById("f-move");
+    [...new Set(D.areas.map(r => r.state))].sort().forEach(s => fs.add(new Option(s, s)));
+    ["gained benchmark", "lost benchmark", "improved rank", "lost rank", "held", "entered", "exited"].filter(m => D.areas.some(r => r.movement === m)).forEach(m => fm.add(new Option(m, m)));
+    let sortK = null, dir = 1;
+    const areaNum = s => parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+    function render() {
+      let rows = D.areas.filter(r => (!fs.value || r.state === fs.value) && (!fm.value || r.movement === fm.value));
+      if (sortK) rows = rows.slice().sort((a, b) => {
+        let x = a[sortK], y = b[sortK];
+        if (sortK === "rating_area") { x = areaNum(x); y = areaNum(y); }
+        if (x == null) return 1; if (y == null) return -1;
+        return (x > y ? 1 : x < y ? -1 : 0) * dir;
+      });
+      tbody.innerHTML = "";
+      for (const r of rows) {
+        const row = document.createElement("tr");
+        for (const [k, , f] of cols) {
+          const td = document.createElement("td"); const v = r[k];
+          if (f === "usd") td.textContent = usd(v);
+          else if (f === "pct") td.textContent = v == null ? "n/a" : pct(v);
+          else if (f === "rank26") td.textContent = v == null ? "n/a" : `${v} of ${r.brands_2026}`;
+          else if (f === "rank27") td.textContent = v == null ? "n/a" : `${v} of ${r.brands_2027}`;
+          else { td.textContent = v ?? "n/a"; td.className = "txt"; }
+          row.appendChild(td);
+        }
+        tbody.appendChild(row);
+      }
+      document.getElementById("areas-count").textContent = `${rows.length} of ${D.areas.length} rating areas`;
+    }
+    thead.addEventListener("click", e => {
+      const th = e.target.closest("th"); if (!th) return;
+      if (sortK === th.dataset.k) dir = -dir; else { sortK = th.dataset.k; dir = 1; }
+      thead.querySelectorAll("th").forEach(h => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+      render();
+    });
+    fs.addEventListener("change", render); fm.addEventListener("change", render);
+    render();
+  })();
+
+  // Questions
+  const ql = document.getElementById("q-list");
+  const num = v => Math.abs(v).toFixed(1) + "%";
+  const qs = [
+    `In the ${pc.areas} areas where both sold silver in both years, Oscar's cheapest silver rose a median ${num(pc.oscar)} and Ambetter's ${num(pc.ambetter)}, about half the benchmark's ${num(pc.benchmark)}. Is the gap a deliberate margin choice by Oscar, or Ambetter pricing for share?`,
+    `Oscar entered ${ent.n} rating areas for 2027, priced a median ${num(ent.med_pct)} above the benchmark, with ${ent.atbelow} at or below it. Is entry pricing meant to win members in year one, or to establish a footprint first and compete on price later?`,
+    `Ambetter is at or below the benchmark in ${D.holders_2027[0].n} of the ${s27.above} areas where Oscar is above it, so in most of Oscar's markets one competitor's 2028 filings will largely set the benchmark Oscar is measured against. That is where tracking rate filings through SERFF would pay off first.`,
+  ];
+  for (const q of qs) { const li = document.createElement("li"); li.textContent = q; ql.appendChild(li); }
+
+  // Checks + market note
+  const checks = ["Join does not fan out across plan variants", "One row per plan and year", "One premium per plan, area and year", "No missing or zero premiums", "Every plan has a metal level", "Under 1% of rate rows unexplained", "Both plan years loaded", "Median premium in a plausible range", "Row counts match CMS's own datastore"];
+  const ck = document.getElementById("checks");
+  for (const c of checks) { const li = document.createElement("li"); li.textContent = c; ck.appendChild(li); }
+  const m = Object.fromEntries(D.market.map(r => [r.plan_year, r]));
+  document.getElementById("mkt-chg").textContent = (100 * (m[2027].mean_slcsp - m[2026].mean_slcsp) / m[2026].mean_slcsp).toFixed(1) + "%";
+
+  let raf;
+  const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawAll); };
+  window.addEventListener("resize", redraw);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  drawAll();
+})();
+</script>
+</body>
+</html>
